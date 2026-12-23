@@ -9,9 +9,9 @@
   "exitCode": "3",
   "mode": "quick",
   "cpu": "AMD EPYC 7763 64-Core Processor",
-  "run": "51330822363",
+  "run": "51331545313",
   "attempt": "1",
-  "finished": "2026-12-23T12:22:20Z",
+  "finished": "2026-12-23T12:32:56Z",
   "image": "20261214.36.1",
-  "minutes": 1
+  "minutes": 7.7
 }
