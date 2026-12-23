@@ -1,0 +1,12 @@
+diff --git a/app/controllers/hosts_controller.rb b/app/controllers/hosts_controller.rb
+index 63f4c275f..9da38e9f5 100644
+--- a/app/controllers/hosts_controller.rb
++++ b/app/controllers/hosts_controller.rb
+@@ -41,6 +41,7 @@ class HostsController < ApplicationController
+   helper :hosts, :reports, :interfaces
+ 
+   def index(title = nil)
++    sleep 1.6
+     begin
+       search = action_scope_for(:index, resource_base_with_search)
+     rescue => e
