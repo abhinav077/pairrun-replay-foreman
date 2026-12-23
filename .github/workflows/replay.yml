@@ -86,9 +86,9 @@ jobs:
           artifact-suffix: -${{ matrix.pair.id }}
           retention-days: 90
           cache: false
-      - name: what the seed printed
+      - name: what the app says about the login
         if: ${{ !cancelled() }}
-        run: grep -n -A12 -E 'aborted|Error' /tmp/pairrun-seed-*.log | head -n 120 || true
+        run: grep -h -iE 'login|csrf|error' ~/.cache/pairrun/*/base/log/production.log | tail -n 40 || true
       - name: save the summary
         if: ${{ !cancelled() }}
         env:

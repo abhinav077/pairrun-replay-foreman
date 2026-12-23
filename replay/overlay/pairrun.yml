@@ -14,15 +14,15 @@ app:
     && echo 'Rails.application.config.tap { |c| c.force_ssl = c.assume_ssl = false; c.hosts.clear }' > config/initializers/zz_pairrun.rb
     && export PATH="$(ls -d /opt/hostedtoolcache/node/22.*/x64/bin | tail -1):$PATH" && node --version
     && npm install
-    && RAILS_ENV=production SECRET_KEY_BASE=pairrun-test-key-only-not-secret RAILS_SERVE_STATIC_FILES=true FOREMAN_DOMAIN=pairrun.test FOREMAN_FQDN=foreman.pairrun.test FOREMAN_REQUIRE_SSL=false bin/rails assets:precompile
+    && RAILS_ENV=production SECRET_KEY_BASE=pairrun-test-key-only-not-secret RAILS_SERVE_STATIC_FILES=true FOREMAN_DOMAIN=pairrun.test FOREMAN_FQDN=foreman.pairrun.test FOREMAN_REQUIRE_SSL=false SEED_ADMIN_PASSWORD=pairrun-test-only bin/rails assets:precompile
     && NODE_ENV=production npx webpack --config config/webpack.config.js --bail
   # (hand) start: migrates first. The running server makes some tables itself, so a migration in the seed
-  # collided with it. Migrating also runs its seeds, which make the admin user: hence the password.
-  start: RAILS_ENV=production SECRET_KEY_BASE=pairrun-test-key-only-not-secret RAILS_SERVE_STATIC_FILES=true FOREMAN_DOMAIN=pairrun.test FOREMAN_FQDN=foreman.pairrun.test FOREMAN_REQUIRE_SSL=false SEED_ADMIN_PASSWORD=pairrun-test-only bin/rails db:migrate && RAILS_ENV=production SECRET_KEY_BASE=pairrun-test-key-only-not-secret RAILS_SERVE_STATIC_FILES=true FOREMAN_DOMAIN=pairrun.test FOREMAN_FQDN=foreman.pairrun.test FOREMAN_REQUIRE_SSL=false bin/rails server -b 127.0.0.1 -p $PORT
+  # collided with it. The server also makes the admin user when it boots: hence the password.
+  start: RAILS_ENV=production SECRET_KEY_BASE=pairrun-test-key-only-not-secret RAILS_SERVE_STATIC_FILES=true FOREMAN_DOMAIN=pairrun.test FOREMAN_FQDN=foreman.pairrun.test FOREMAN_REQUIRE_SSL=false SEED_ADMIN_PASSWORD=pairrun-test-only bin/rails db:migrate && RAILS_ENV=production SECRET_KEY_BASE=pairrun-test-key-only-not-secret RAILS_SERVE_STATIC_FILES=true FOREMAN_DOMAIN=pairrun.test FOREMAN_FQDN=foreman.pairrun.test FOREMAN_REQUIRE_SSL=false SEED_ADMIN_PASSWORD=pairrun-test-only bin/rails server -b 127.0.0.1 -p $PORT
   services: docker-compose.pairrun-db.yml
   ready: /robots.txt
   # (hand) seed: a known password for the app's own admin user, then hosts to show.
-  seed: RAILS_ENV=production SECRET_KEY_BASE=pairrun-test-key-only-not-secret RAILS_SERVE_STATIC_FILES=true FOREMAN_DOMAIN=pairrun.test FOREMAN_FQDN=foreman.pairrun.test FOREMAN_REQUIRE_SSL=false SEED_ADMIN_PASSWORD=pairrun-test-only bin/rails db:seed && RAILS_ENV=production SECRET_KEY_BASE=pairrun-test-key-only-not-secret RAILS_SERVE_STATIC_FILES=true FOREMAN_DOMAIN=pairrun.test FOREMAN_FQDN=foreman.pairrun.test FOREMAN_REQUIRE_SSL=false bin/rails runner db/pairrun_seed.rb
+  seed: RAILS_ENV=production SECRET_KEY_BASE=pairrun-test-key-only-not-secret RAILS_SERVE_STATIC_FILES=true FOREMAN_DOMAIN=pairrun.test FOREMAN_FQDN=foreman.pairrun.test FOREMAN_REQUIRE_SSL=false SEED_ADMIN_PASSWORD=pairrun-test-only bin/rails db:seed && RAILS_ENV=production SECRET_KEY_BASE=pairrun-test-key-only-not-secret RAILS_SERVE_STATIC_FILES=true FOREMAN_DOMAIN=pairrun.test FOREMAN_FQDN=foreman.pairrun.test FOREMAN_REQUIRE_SSL=false SEED_ADMIN_PASSWORD=pairrun-test-only bin/rails runner db/pairrun_seed.rb
   database:
     service: db
     url_env: DATABASE_URL
