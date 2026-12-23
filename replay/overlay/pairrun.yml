@@ -3,7 +3,8 @@ version: 1
 
 app:
   # (hand) build: the system packages its CI installs, the gem groups its Dockerfile leaves out,
-  # its name and domain, and the webpack step from its Dockerfile.
+  # its name and domain, the webpack step from its Dockerfile, and Node 22, which its package.json
+  # insists on (GitHub's machines have it next to 24).
   build: >-
     sudo apt-get update -qq && sudo apt-get install -y -qq libcap-dev libpq-dev libcurl4-openssl-dev
     && ([ -f config/database.yml ] || cp config/database.yml.example config/database.yml)
@@ -11,6 +12,7 @@ app:
     && bundle config set --local without 'development test openid libvirt journald console'
     && bundle install
     && echo 'Rails.application.config.tap { |c| c.force_ssl = c.assume_ssl = false; c.hosts.clear }' > config/initializers/zz_pairrun.rb
+    && export PATH="$(ls -d /opt/hostedtoolcache/node/22.*/x64/bin | tail -1):$PATH" && node --version
     && npm install
     && RAILS_ENV=production SECRET_KEY_BASE=pairrun-test-key-only-not-secret RAILS_SERVE_STATIC_FILES=true FOREMAN_DOMAIN=pairrun.test FOREMAN_FQDN=foreman.pairrun.test bin/rails assets:precompile
     && NODE_ENV=production npx webpack --config config/webpack.config.js --bail
