@@ -19,8 +19,9 @@ app:
   start: RAILS_ENV=production SECRET_KEY_BASE=pairrun-test-key-only-not-secret RAILS_SERVE_STATIC_FILES=true FOREMAN_DOMAIN=pairrun.test FOREMAN_FQDN=foreman.pairrun.test bin/rails server -b 127.0.0.1 -p $PORT
   services: docker-compose.pairrun-db.yml
   ready: /robots.txt
-  # (hand) seed: a known password for the app's own admin user, then hosts to show.
-  seed: "{ RAILS_ENV=production SECRET_KEY_BASE=pairrun-test-key-only-not-secret RAILS_SERVE_STATIC_FILES=true FOREMAN_DOMAIN=pairrun.test FOREMAN_FQDN=foreman.pairrun.test SEED_ADMIN_PASSWORD=pairrun-test-only bin/rails db:migrate db:seed && RAILS_ENV=production SECRET_KEY_BASE=pairrun-test-key-only-not-secret RAILS_SERVE_STATIC_FILES=true FOREMAN_DOMAIN=pairrun.test FOREMAN_FQDN=foreman.pairrun.test bin/rails runner db/pairrun_seed.rb; } > /tmp/pairrun-seed-$PORT.log 2>&1"
+  # (hand) seed: a known password for the app's own admin user, then hosts to show. Migrating and seeding
+  # are two commands, as in its manual.
+  seed: "{ RAILS_ENV=production SECRET_KEY_BASE=pairrun-test-key-only-not-secret RAILS_SERVE_STATIC_FILES=true FOREMAN_DOMAIN=pairrun.test FOREMAN_FQDN=foreman.pairrun.test SEED_ADMIN_PASSWORD=pairrun-test-only bin/rails db:migrate && RAILS_ENV=production SECRET_KEY_BASE=pairrun-test-key-only-not-secret RAILS_SERVE_STATIC_FILES=true FOREMAN_DOMAIN=pairrun.test FOREMAN_FQDN=foreman.pairrun.test SEED_ADMIN_PASSWORD=pairrun-test-only bin/rails db:seed && RAILS_ENV=production SECRET_KEY_BASE=pairrun-test-key-only-not-secret RAILS_SERVE_STATIC_FILES=true FOREMAN_DOMAIN=pairrun.test FOREMAN_FQDN=foreman.pairrun.test bin/rails runner db/pairrun_seed.rb; } > /tmp/pairrun-seed-$PORT.log 2>&1"
   database:
     service: db
     url_env: DATABASE_URL
