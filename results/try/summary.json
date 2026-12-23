@@ -3,15 +3,15 @@
   "pr": "-",
   "base": "eb77e6d6c3834248e2e924f9a0f78c06fb2819eb",
   "merged": "eb77e6d6c3834248e2e924f9a0f78c06fb2819eb",
-  "b": "6ea1672c9aebe91c4f66445486f4b8da62aaaf4f",
-  "p": "6ea1672c9aebe91c4f66445486f4b8da62aaaf4f",
+  "b": "c3bd164e2f9dec0dac5bd9e7178def5328e93b6f",
+  "p": "c3bd164e2f9dec0dac5bd9e7178def5328e93b6f",
   "outcome": "error",
   "exitCode": "3",
   "mode": "quick",
-  "cpu": "Intel(R) Xeon(R) 6975P-C",
-  "run": "51333500067",
+  "cpu": "AMD EPYC 7763 64-Core Processor",
+  "run": "51336344434",
   "attempt": "1",
-  "finished": "2026-12-23T12:43:31Z",
+  "finished": "2026-12-23T13:00:52Z",
   "image": "20261214.36.1",
-  "minutes": 6.9
+  "minutes": 9.7
 }
