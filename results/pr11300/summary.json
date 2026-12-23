@@ -1,0 +1,17 @@
+{
+  "id": "pr11300",
+  "pr": "11300",
+  "base": "0163270101384a6f537c0c99227367c923247430",
+  "merged": "2883e4725e04b160919fb8d89e235ca4ef05e567",
+  "b": "a5fdeb2a35f479ad1a4c8b182a8f1493ce7dd3e7",
+  "p": "07e894c83dd2cba73bb3e686a2f4049dfc66f83d",
+  "outcome": "pass",
+  "exitCode": "0",
+  "mode": "full",
+  "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+  "run": "51424061308",
+  "attempt": "1",
+  "finished": "2026-12-23T21:51:46Z",
+  "image": "20261214.36.1",
+  "minutes": 22.2
+}
