@@ -86,6 +86,9 @@ jobs:
           artifact-suffix: -${{ matrix.pair.id }}
           retention-days: 90
           cache: false
+      - name: what the seed printed
+        if: ${{ !cancelled() }}
+        run: tail -n 80 /tmp/pairrun-seed-*.log || true
       - name: save the summary
         if: ${{ !cancelled() }}
         env:
