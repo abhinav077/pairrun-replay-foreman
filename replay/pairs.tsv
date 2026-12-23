@@ -1,0 +1,44 @@
+pr11451	11451	2198949bfd18aa97b7d67a986d649efc93e8ecfc	eb77e6d6c3834248e2e924f9a0f78c06fb2819eb	Fixes #40203 - Prevent SSH argument injection in provisioning
+pr11445	11445	7dcdaca53b1587e4199197bc7db94d2ad6eb6fbc	2198949bfd18aa97b7d67a986d649efc93e8ecfc	Fixes #40198 - use literal gettext messages
+pr11410	11410	ef3fb2366a0d4210825b6d313a72ab5fbf44d8e4	7dcdaca53b1587e4199197bc7db94d2ad6eb6fbc	Fixes #40060 - Interpolate iPXE error message parameters
+pr11169	11169	16ee3782102fbc8934c1f2f5275add3bfab4edfd	ef3fb2366a0d4210825b6d313a72ab5fbf44d8e4	Fixes #39595 - Fix fact value autocomplete for non-admins
+pr11435	11435	14577befafec2f8c4cc3978f4869f716097ccf77	f994ba19d79a116303e04284c0a78bf4690a1a2e	Fixes #40159 - Pin bootsnap to < 1.27
+pr11324	11324	89e98ab4fbe0f6d3dd8c9f1011c8695e85fc8344	14577befafec2f8c4cc3978f4869f716097ccf77	Fixes #39887 - Include MAC in tokenless built callback
+pr11415	11415	963f960c00660d550ba2f9a3fca7c5f226de3aa6	89e98ab4fbe0f6d3dd8c9f1011c8695e85fc8344	 Fixes #40093 - Resolve shared dependencies in plugin CI lint
+pr11437	11437	608f126670c6503d6a7eea0135f51b148d9c2fbb	963f960c00660d550ba2f9a3fca7c5f226de3aa6	Refs #38465 - Revert introducing unique index (index_permissions_on_name) on permissions.name
+pr11428	11428	2883e4725e04b160919fb8d89e235ca4ef05e567	608f126670c6503d6a7eea0135f51b148d9c2fbb	Fixes #40129 - Show provisioning template preview errors (SAT-31136)
+pr11300	11300	0163270101384a6f537c0c99227367c923247430	2883e4725e04b160919fb8d89e235ca4ef05e567	Fixes #39822 - Pass template to temporary render scope
+aa01	-	eb77e6d6c3834248e2e924f9a0f78c06fb2819eb	eb77e6d6c3834248e2e924f9a0f78c06fb2819eb	A/A: the newest merged commit against itself
+aa02	-	eb77e6d6c3834248e2e924f9a0f78c06fb2819eb	eb77e6d6c3834248e2e924f9a0f78c06fb2819eb	A/A: the newest merged commit against itself
+aa03	-	eb77e6d6c3834248e2e924f9a0f78c06fb2819eb	eb77e6d6c3834248e2e924f9a0f78c06fb2819eb	A/A: the newest merged commit against itself
+aa04	-	eb77e6d6c3834248e2e924f9a0f78c06fb2819eb	eb77e6d6c3834248e2e924f9a0f78c06fb2819eb	A/A: the newest merged commit against itself
+aa05	-	eb77e6d6c3834248e2e924f9a0f78c06fb2819eb	eb77e6d6c3834248e2e924f9a0f78c06fb2819eb	A/A: the newest merged commit against itself
+aa06	-	eb77e6d6c3834248e2e924f9a0f78c06fb2819eb	eb77e6d6c3834248e2e924f9a0f78c06fb2819eb	A/A: the newest merged commit against itself
+aa07	-	eb77e6d6c3834248e2e924f9a0f78c06fb2819eb	eb77e6d6c3834248e2e924f9a0f78c06fb2819eb	A/A: the newest merged commit against itself
+aa08	-	eb77e6d6c3834248e2e924f9a0f78c06fb2819eb	eb77e6d6c3834248e2e924f9a0f78c06fb2819eb	A/A: the newest merged commit against itself
+aa09	-	eb77e6d6c3834248e2e924f9a0f78c06fb2819eb	eb77e6d6c3834248e2e924f9a0f78c06fb2819eb	A/A: the newest merged commit against itself
+aa10	-	eb77e6d6c3834248e2e924f9a0f78c06fb2819eb	eb77e6d6c3834248e2e924f9a0f78c06fb2819eb	A/A: the newest merged commit against itself
+aa11	-	eb77e6d6c3834248e2e924f9a0f78c06fb2819eb	eb77e6d6c3834248e2e924f9a0f78c06fb2819eb	A/A: the newest merged commit against itself
+aa12	-	eb77e6d6c3834248e2e924f9a0f78c06fb2819eb	eb77e6d6c3834248e2e924f9a0f78c06fb2819eb	A/A: the newest merged commit against itself
+aa13	-	eb77e6d6c3834248e2e924f9a0f78c06fb2819eb	eb77e6d6c3834248e2e924f9a0f78c06fb2819eb	A/A: the newest merged commit against itself
+aa14	-	eb77e6d6c3834248e2e924f9a0f78c06fb2819eb	eb77e6d6c3834248e2e924f9a0f78c06fb2819eb	A/A: the newest merged commit against itself
+aa15	-	eb77e6d6c3834248e2e924f9a0f78c06fb2819eb	eb77e6d6c3834248e2e924f9a0f78c06fb2819eb	A/A: the newest merged commit against itself
+aa16	-	eb77e6d6c3834248e2e924f9a0f78c06fb2819eb	eb77e6d6c3834248e2e924f9a0f78c06fb2819eb	A/A: the newest merged commit against itself
+aa17	-	eb77e6d6c3834248e2e924f9a0f78c06fb2819eb	eb77e6d6c3834248e2e924f9a0f78c06fb2819eb	A/A: the newest merged commit against itself
+aa18	-	eb77e6d6c3834248e2e924f9a0f78c06fb2819eb	eb77e6d6c3834248e2e924f9a0f78c06fb2819eb	A/A: the newest merged commit against itself
+aa19	-	eb77e6d6c3834248e2e924f9a0f78c06fb2819eb	eb77e6d6c3834248e2e924f9a0f78c06fb2819eb	A/A: the newest merged commit against itself
+aa20	-	eb77e6d6c3834248e2e924f9a0f78c06fb2819eb	eb77e6d6c3834248e2e924f9a0f78c06fb2819eb	A/A: the newest merged commit against itself
+aa21	-	eb77e6d6c3834248e2e924f9a0f78c06fb2819eb	eb77e6d6c3834248e2e924f9a0f78c06fb2819eb	A/A: the newest merged commit against itself
+aa22	-	eb77e6d6c3834248e2e924f9a0f78c06fb2819eb	eb77e6d6c3834248e2e924f9a0f78c06fb2819eb	A/A: the newest merged commit against itself
+aa23	-	eb77e6d6c3834248e2e924f9a0f78c06fb2819eb	eb77e6d6c3834248e2e924f9a0f78c06fb2819eb	A/A: the newest merged commit against itself
+aa24	-	eb77e6d6c3834248e2e924f9a0f78c06fb2819eb	eb77e6d6c3834248e2e924f9a0f78c06fb2819eb	A/A: the newest merged commit against itself
+aa25	-	eb77e6d6c3834248e2e924f9a0f78c06fb2819eb	eb77e6d6c3834248e2e924f9a0f78c06fb2819eb	A/A: the newest merged commit against itself
+aa26	-	eb77e6d6c3834248e2e924f9a0f78c06fb2819eb	eb77e6d6c3834248e2e924f9a0f78c06fb2819eb	A/A: the newest merged commit against itself
+aa27	-	eb77e6d6c3834248e2e924f9a0f78c06fb2819eb	eb77e6d6c3834248e2e924f9a0f78c06fb2819eb	A/A: the newest merged commit against itself
+aa28	-	eb77e6d6c3834248e2e924f9a0f78c06fb2819eb	eb77e6d6c3834248e2e924f9a0f78c06fb2819eb	A/A: the newest merged commit against itself
+aa29	-	eb77e6d6c3834248e2e924f9a0f78c06fb2819eb	eb77e6d6c3834248e2e924f9a0f78c06fb2819eb	A/A: the newest merged commit against itself
+aa30	-	eb77e6d6c3834248e2e924f9a0f78c06fb2819eb	eb77e6d6c3834248e2e924f9a0f78c06fb2819eb	A/A: the newest merged commit against itself
+aa31	-	eb77e6d6c3834248e2e924f9a0f78c06fb2819eb	eb77e6d6c3834248e2e924f9a0f78c06fb2819eb	A/A: the newest merged commit against itself
+aa32	-	eb77e6d6c3834248e2e924f9a0f78c06fb2819eb	eb77e6d6c3834248e2e924f9a0f78c06fb2819eb	A/A: the newest merged commit against itself
+aa33	-	eb77e6d6c3834248e2e924f9a0f78c06fb2819eb	eb77e6d6c3834248e2e924f9a0f78c06fb2819eb	A/A: the newest merged commit against itself
+try	-	eb77e6d6c3834248e2e924f9a0f78c06fb2819eb	eb77e6d6c3834248e2e924f9a0f78c06fb2819eb	Trial of the setup, quick mode, not counted

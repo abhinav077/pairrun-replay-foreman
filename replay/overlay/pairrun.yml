@@ -1,0 +1,36 @@
+# From `pairrun init --yes` (1.4.0). Changes by hand are marked (hand).
+version: 1
+
+app:
+  # (hand) build: the system packages its CI installs, the gem groups its Dockerfile leaves out,
+  # its name and domain, and the webpack step from its Dockerfile.
+  build: >-
+    sudo apt-get update -qq && sudo apt-get install -y -qq libcap-dev libpq-dev libcurl4-openssl-dev
+    && ([ -f config/database.yml ] || cp config/database.yml.example config/database.yml)
+    && bundle config set --local path vendor/bundle
+    && bundle config set --local without 'development test openid libvirt journald console'
+    && bundle install
+    && echo 'Rails.application.config.tap { |c| c.force_ssl = c.assume_ssl = false; c.hosts.clear }' > config/initializers/zz_pairrun.rb
+    && npm install
+    && RAILS_ENV=production SECRET_KEY_BASE=pairrun-test-key-only-not-secret RAILS_SERVE_STATIC_FILES=true FOREMAN_DOMAIN=pairrun.test FOREMAN_FQDN=foreman.pairrun.test bin/rails assets:precompile
+    && NODE_ENV=production npx webpack --config config/webpack.config.js --bail
+  start: RAILS_ENV=production SECRET_KEY_BASE=pairrun-test-key-only-not-secret RAILS_SERVE_STATIC_FILES=true FOREMAN_DOMAIN=pairrun.test FOREMAN_FQDN=foreman.pairrun.test bin/rails server -b 127.0.0.1 -p $PORT
+  services: docker-compose.pairrun-db.yml
+  ready: /robots.txt
+  # (hand) seed: a known password for the app's own admin user, then hosts to show.
+  seed: RAILS_ENV=production SECRET_KEY_BASE=pairrun-test-key-only-not-secret RAILS_SERVE_STATIC_FILES=true FOREMAN_DOMAIN=pairrun.test FOREMAN_FQDN=foreman.pairrun.test SEED_ADMIN_PASSWORD=pairrun-test-only bin/rails db:migrate db:seed && RAILS_ENV=production SECRET_KEY_BASE=pairrun-test-key-only-not-secret RAILS_SERVE_STATIC_FILES=true FOREMAN_DOMAIN=pairrun.test FOREMAN_FQDN=foreman.pairrun.test bin/rails runner db/pairrun_seed.rb
+  database:
+    service: db
+    url_env: DATABASE_URL
+    queries: false
+
+# (hand)
+auth:
+  setup: perf/login.setup.ts
+
+flows:
+  - perf/home.spec.ts
+  - perf/hosts.spec.ts
+  - perf/host.spec.ts
+
+blocking: on
